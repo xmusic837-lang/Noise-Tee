@@ -4,40 +4,54 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0a0a0a" />
-  <title>Noise® — Streetwear Catalog</title>
+  <title>NOISE® — Streetwear</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: #0a0a0a;
       color: #f5f5f5;
       font-family: system-ui, -apple-system, sans-serif;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(10, 10, 10, 0.92);
+      background: rgba(10, 10, 10, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid #222;
       padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
     }
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-size: 20px;
       font-weight: 900;
       letter-spacing: 0.16em;
       text-transform: uppercase;
+    }
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      background: #ffffff;
+      color: #0a0a0a;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 0;
     }
     .nav-btns { display: flex; gap: 8px; }
     button {
       background: #171717;
       color: #f5f5f5;
       border: 1px solid #2e2e2e;
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
@@ -53,14 +67,10 @@
       color: #ff6b6b;
       border-color: #522020;
     }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
     .container { max-width: 960px; margin: 0 auto; padding: 16px; }
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    input, select, textarea {
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    input, textarea {
       width: 100%;
       background: #141414;
       color: #f5f5f5;
@@ -70,26 +80,11 @@
       font-size: 14px;
     }
     textarea { min-height: 84px; resize: vertical; }
-    .cats {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
     .cats button { white-space: nowrap; }
-    .cats button.active {
-      background: #ffffff;
-      color: #0a0a0a;
-      border-color: #ffffff;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-    @media (min-width: 720px) {
-      .grid { grid-template-columns: repeat(3, 1fr); }
-    }
+    .cats button.active { background: #ffffff; color: #0a0a0a; border-color: #ffffff; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, 1fr); } }
     .card {
       background: #121212;
       border: 1px solid #222;
@@ -106,13 +101,8 @@
       cursor: pointer;
     }
     .card-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; }
-    .badge {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #a3a3a3;
-    }
-    .title { font-size: 15px; font-weight: 700; }
+    .badge { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #a3a3a3; }
+    .title { font-size: 15px; font-weight: 700; cursor: pointer; }
     .price { font-size: 14px; font-weight: 600; color: #e5e5e5; }
     .meta { font-size: 12px; color: #9ca3af; }
     .empty {
@@ -121,11 +111,12 @@
       color: #9ca3af;
       border: 1px dashed #292929;
       border-radius: 12px;
+      grid-column: 1 / -1;
     }
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
       display: none;
       align-items: center;
       justify-content: center;
@@ -163,65 +154,65 @@
       border-radius: 10px;
       margin-top: 10px;
     }
-    .admin-item img {
-      width: 52px;
-      height: 52px;
-      object-fit: cover;
-      border-radius: 6px;
-      margin: 0;
-    }
-    .hidden { display: none; }
+    .admin-item img { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; }
+    .status { font-size: 13px; color: #a3e635; margin-top: 6px; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">Noise®</div>
+    <div class="brand">
+      <div class="logo-mark">N®</div>
+      <span>NOISE®</span>
+    </div>
     <div class="nav-btns">
       <button id="shareBtn">Share</button>
-      <button id="switchViewBtn" class="primary">Admin</button>
+      <button id="switchViewBtn" class="primary hidden">Admin</button>
     </div>
   </header>
 
   <main class="container">
     <section id="customerView">
       <div class="controls">
-        <input id="searchInput" type="search" placeholder="Search Noise® products by name..." />
+        <input id="searchInput" type="search" placeholder="Search NOISE® products..." />
         <div class="cats" id="categoryBar"></div>
       </div>
-      <div id="productGrid" class="grid"></div>
+      <div id="productGrid" class="grid">
+        <div class="empty">Loading NOISE® catalog...</div>
+      </div>
     </section>
 
     <section id="adminView" class="hidden">
       <div id="loginBox" class="card" style="padding: 18px; max-width: 420px; margin: 24px auto;">
-        <h2 style="font-size: 18px; margin-bottom: 6px;">Noise® Admin Login</h2>
-        <p class="meta" style="margin-bottom: 12px;">Enter admin PIN or password to manage Noise® catalog items.</p>
+        <h2 style="font-size: 18px; margin-bottom: 6px;">Admin Sign In</h2>
+        <p class="meta" style="margin-bottom: 12px;">Enter your GitHub Token to publish items to live store.</p>
         <div class="form-grid">
-          <input id="adminPassInput" type="password" placeholder="Admin Passcode (default: noise2026)" />
-          <button id="loginBtn" class="primary">Login</button>
+          <input id="tokenInput" type="password" placeholder="Token" />
+          <button id="loginBtn" class="primary">Enter</button>
         </div>
       </div>
 
       <div id="adminPanel" class="hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-          <h2 style="font-size: 18px;">Noise® Catalog Manager</h2>
+          <h2 style="font-size: 18px;">NOISE® Admin</h2>
           <button id="logoutBtn">Logout</button>
         </div>
 
         <form id="productForm" class="card" style="padding: 16px;">
-          <h3 id="formHeading" style="font-size: 15px;">Add New Product</h3>
+          <h3 id="formHeading" style="font-size: 15px;">Add / Publish Product</h3>
           <input type="hidden" id="editId" />
           <div class="form-grid">
             <input id="prodName" type="text" placeholder="Product Name" required />
             <input id="prodPrice" type="number" placeholder="Price (MMK)" required />
-            <input id="prodCategory" type="text" placeholder="Category (e.g. Hoodie, Tee, Cap)" required />
+            <input id="prodCategory" type="text" placeholder="Category (e.g. Tee, Hoodie)" required />
             <input id="prodSize" type="text" placeholder="Sizes (e.g. S, M, L, XL)" required />
             <input id="prodPhotoFile" type="file" accept="image/*" />
-            <input id="prodPhotoUrl" type="text" placeholder="Or Image URL / path (e.g. ./1792860005729.jpg)" />
-            <textarea id="prodDesc" placeholder="Product Description..."></textarea>
+            <textarea id="prodDesc" placeholder="Description..."></textarea>
             <div class="row-actions">
-              <button type="submit" class="primary" id="saveProdBtn">Save Product</button>
+              <button type="submit" class="primary" id="saveProdBtn">Publish</button>
               <button type="button" id="cancelEditBtn" class="hidden">Cancel</button>
             </div>
+            <div id="syncStatus" class="status"></div>
           </div>
         </form>
 
@@ -245,13 +236,17 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'noise_shop_catalog_v1';
-    const ADMIN_PASS = 'noise2026';
+    const REPO_OWNER = 'xmusic837-lang';
+    const REPO_NAME = 'Noise-Tee';
+    const DATA_FILE = 'products.json';
+    const TOKEN_KEY = 'noise_gh_token';
 
-    let products = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let products = [];
+    let fileSha = null;
     let activeCategory = 'All';
-    let isAdminLoggedIn = false;
+    let ghToken = localStorage.getItem(TOKEN_KEY) || '';
 
+    const wantsAdmin = new URLSearchParams(location.search).has('admin');
     const customerView = document.getElementById('customerView');
     const adminView = document.getElementById('adminView');
     const switchViewBtn = document.getElementById('switchViewBtn');
@@ -259,9 +254,83 @@
     const categoryBar = document.getElementById('categoryBar');
     const productGrid = document.getElementById('productGrid');
     const detailModal = document.getElementById('detailModal');
+    const syncStatus = document.getElementById('syncStatus');
 
-    function saveProducts() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+    if (wantsAdmin) {
+      switchViewBtn.classList.remove('hidden');
+    }
+
+    async function loadLiveProducts() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${DATA_FILE}?t=${Date.now()}`, {
+          headers: ghToken ? { Authorization: `token ${ghToken}` } : {}
+        });
+        if (res.status === 404) {
+          products = [];
+          fileSha = null;
+        } else if (res.ok) {
+          const data = await res.json();
+          fileSha = data.sha;
+          const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+          products = JSON.parse(decoded);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+      renderCategories();
+      renderCustomerProducts();
+      if (ghToken) renderAdminList();
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxW = 800;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function syncToGitHub() {
+      syncStatus.textContent = 'Publishing...';
+      const jsonStr = JSON.stringify(products, null, 2);
+      const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+
+      const body = {
+        message: 'Update NOISE® products',
+        content: encoded
+      };
+      if (fileSha) body.sha = fileSha;
+
+      const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${DATA_FILE}`, {
+        method: 'PUT',
+        headers: {
+          Authorization: `token ${ghToken}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.message || 'Publish failed');
+      }
+      const result = await res.json();
+      fileSha = result.content.sha;
+      syncStatus.textContent = 'Published live!';
+      setTimeout(() => { syncStatus.textContent = ''; }, 3000);
     }
 
     function renderCategories() {
@@ -295,7 +364,7 @@
       }
 
       if (!list.length) {
-        productGrid.innerHTML = '<div class="empty" style="grid-column:1/-1;">No Noise® products found yet. Switch to Admin to upload your first item.</div>';
+        productGrid.innerHTML = '<div class="empty">No NOISE® items available right now.</div>';
         return;
       }
 
@@ -306,7 +375,7 @@
         card.innerHTML = `
           <img src="${p.image || ''}" alt="${p.name}" />
           <div class="card-body">
-            <span class="badge">${p.category || 'Noise®'}</span>
+            <span class="badge">${p.category || 'NOISE®'}</span>
             <div class="title">${p.name}</div>
             <div class="price">${Number(p.price).toLocaleString()} MMK</div>
             <div class="meta">Size: ${p.size || '-'}</div>
@@ -319,12 +388,12 @@
     }
 
     function openDetail(p) {
-      document.getElementById('modalCategory').textContent = p.category || 'Noise®';
+      document.getElementById('modalCategory').textContent = p.category || 'NOISE®';
       document.getElementById('modalImg').src = p.image || '';
       document.getElementById('modalTitle').textContent = p.name;
       document.getElementById('modalPrice').textContent = `${Number(p.price).toLocaleString()} MMK`;
       document.getElementById('modalSize').textContent = `Available Sizes: ${p.size || '-'}`;
-      document.getElementById('modalDesc').textContent = p.description || 'No description provided.';
+      document.getElementById('modalDesc').textContent = p.description || '';
       detailModal.classList.add('open');
     }
 
@@ -337,8 +406,6 @@
         adminView.classList.add('hidden');
         customerView.classList.remove('hidden');
         switchViewBtn.textContent = 'Admin';
-        renderCategories();
-        renderCustomerProducts();
       } else {
         customerView.classList.add('hidden');
         adminView.classList.remove('hidden');
@@ -348,76 +415,83 @@
     };
 
     function syncAdminAuthUI() {
-      document.getElementById('loginBox').classList.toggle('hidden', isAdminLoggedIn);
-      document.getElementById('adminPanel').classList.toggle('hidden', !isAdminLoggedIn);
-      if (isAdminLoggedIn) renderAdminList();
+      document.getElementById('loginBox').classList.toggle('hidden', Boolean(ghToken));
+      document.getElementById('adminPanel').classList.toggle('hidden', !ghToken);
+      if (ghToken) renderAdminList();
     }
 
-    document.getElementById('loginBtn').onclick = () => {
-      const val = document.getElementById('adminPassInput').value;
-      if (val === ADMIN_PASS) {
-        isAdminLoggedIn = true;
-        document.getElementById('adminPassInput').value = '';
+    document.getElementById('loginBtn').onclick = async () => {
+      const val = document.getElementById('tokenInput').value.trim();
+      if (!val) return;
+      const check = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, {
+        headers: { Authorization: `token ${val}` }
+      });
+      if (check.ok) {
+        ghToken = val;
+        localStorage.setItem(TOKEN_KEY, val);
+        document.getElementById('tokenInput').value = '';
+        await loadLiveProducts();
         syncAdminAuthUI();
       } else {
-        alert('Incorrect passcode');
+        alert('Invalid token.');
       }
     };
 
     document.getElementById('logoutBtn').onclick = () => {
-      isAdminLoggedIn = false;
+      ghToken = '';
+      localStorage.removeItem(TOKEN_KEY);
       syncAdminAuthUI();
     };
 
-    function readFileAsDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
     document.getElementById('productForm').onsubmit = async (e) => {
       e.preventDefault();
-      const editId = document.getElementById('editId').value;
-      const fileInput = document.getElementById('prodPhotoFile');
-      let image = document.getElementById('prodPhotoUrl').value.trim();
+      const saveBtn = document.getElementById('saveProdBtn');
+      saveBtn.disabled = true;
 
-      if (fileInput.files && fileInput.files[0]) {
-        image = await readFileAsDataUrl(fileInput.files[0]);
-      } else if (!image && editId) {
-        const existing = products.find(item => item.id === editId);
-        if (existing) image = existing.image;
+      try {
+        const editId = document.getElementById('editId').value;
+        const fileInput = document.getElementById('prodPhotoFile');
+        let image = '';
+
+        if (fileInput.files && fileInput.files[0]) {
+          image = await compressImage(fileInput.files[0]);
+        } else if (editId) {
+          const existing = products.find(item => item.id === editId);
+          if (existing) image = existing.image;
+        }
+
+        const item = {
+          id: editId || String(Date.now()),
+          name: document.getElementById('prodName').value.trim(),
+          price: Number(document.getElementById('prodPrice').value),
+          category: document.getElementById('prodCategory').value.trim(),
+          size: document.getElementById('prodSize').value.trim(),
+          image,
+          description: document.getElementById('prodDesc').value.trim()
+        };
+
+        if (editId) {
+          products = products.map(p => (p.id === editId ? item : p));
+        } else {
+          products.push(item);
+        }
+
+        await syncToGitHub();
+        resetForm();
+        renderAdminList();
+        renderCategories();
+        renderCustomerProducts();
+      } catch (err) {
+        alert('Error: ' + err.message);
+      } finally {
+        saveBtn.disabled = false;
       }
-
-      const item = {
-        id: editId || String(Date.now()),
-        name: document.getElementById('prodName').value.trim(),
-        price: Number(document.getElementById('prodPrice').value),
-        category: document.getElementById('prodCategory').value.trim(),
-        size: document.getElementById('prodSize').value.trim(),
-        image,
-        description: document.getElementById('prodDesc').value.trim()
-      };
-
-      if (editId) {
-        products = products.map(p => (p.id === editId ? item : p));
-      } else {
-        products.push(item);
-      }
-
-      saveProducts();
-      resetForm();
-      renderAdminList();
-      renderCategories();
-      renderCustomerProducts();
     };
 
     function resetForm() {
       document.getElementById('productForm').reset();
       document.getElementById('editId').value = '';
-      document.getElementById('formHeading').textContent = 'Add New Product';
+      document.getElementById('formHeading').textContent = 'Add / Publish Product';
       document.getElementById('cancelEditBtn').classList.add('hidden');
     }
 
@@ -426,7 +500,7 @@
     function renderAdminList() {
       const listEl = document.getElementById('adminList');
       if (!products.length) {
-        listEl.innerHTML = '<p class="meta" style="margin-top:14px;">No products uploaded yet.</p>';
+        listEl.innerHTML = '<p class="meta" style="margin-top:14px;">No items published yet.</p>';
         return;
       }
       listEl.innerHTML = '';
@@ -458,16 +532,16 @@
       document.getElementById('prodPrice').value = p.price;
       document.getElementById('prodCategory').value = p.category;
       document.getElementById('prodSize').value = p.size;
-      document.getElementById('prodPhotoUrl').value = p.image && !p.image.startsWith('data:') ? p.image : '';
       document.getElementById('prodDesc').value = p.description || '';
       document.getElementById('formHeading').textContent = 'Edit Product';
       document.getElementById('cancelEditBtn').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    window.deleteProd = (id) => {
+    window.deleteProd = async (id) => {
+      if (!confirm('Delete this item?')) return;
       products = products.filter(p => p.id !== id);
-      saveProducts();
+      await syncToGitHub();
       renderAdminList();
       renderCategories();
       renderCustomerProducts();
@@ -476,17 +550,17 @@
     searchInput.oninput = renderCustomerProducts;
 
     document.getElementById('shareBtn').onclick = async () => {
-      const shareData = { title: 'Noise®', text: 'Noise® Streetwear Catalog', url: location.href };
+      const cleanUrl = `${location.origin}${location.pathname}`;
+      const shareData = { title: 'NOISE®', text: 'NOISE® Streetwear Catalog', url: cleanUrl };
       if (navigator.share) {
         try { await navigator.share(shareData); } catch (_) {}
       } else {
-        navigator.clipboard?.writeText(location.href);
+        navigator.clipboard?.writeText(cleanUrl);
         alert('Link copied!');
       }
     };
 
-    renderCategories();
-    renderCustomerProducts();
+    loadLiveProducts();
   </script>
 </body>
 </html>
